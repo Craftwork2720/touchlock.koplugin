@@ -1,0 +1,17 @@
+# Claude
+CLAUDE.md
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Release archives
+*.zip

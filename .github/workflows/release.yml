@@ -1,0 +1,66 @@
+name: Release
+
+# Push a tag like "v0.1.0" to build touchlock.koplugin.zip and attach it to a
+# GitHub Release.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # A release whose _meta.lua disagrees with its tag is worse than no
+      # release, so fail the run instead of shipping a mismatched version.
+      - name: Check that _meta.lua version matches the tag
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          meta_version=$(grep -oP 'version\s*=\s*"\K[^"]+' touchlock.koplugin/_meta.lua)
+          echo "Tag version:       $tag_version"
+          echo "_meta.lua version: $meta_version"
+          if [ -z "$meta_version" ]; then
+            echo "::error::_meta.lua has no version field."
+            exit 1
+          fi
+          if [ "$tag_version" != "$meta_version" ]; then
+            echo "::error::Tag ($tag_version) does not match _meta.lua version ($meta_version). Bump _meta.lua's version field before tagging."
+            exit 1
+          fi
+
+      # touchlock.koplugin/ is the archive's top-level folder; the README's
+      # download link and the workflow asset name must stay touchlock.koplugin.zip.
+      - name: Build plugin zip
+        run: |
+          stage="$RUNNER_TEMP/stage"
+          rm -rf "$stage"
+          mkdir -p "$stage"
+          cp -r touchlock.koplugin "$stage/touchlock.koplugin"
+          cp LICENSE "$stage/touchlock.koplugin/LICENSE"
+          cd "$stage"
+          zip -r "$GITHUB_WORKSPACE/touchlock.koplugin.zip" touchlock.koplugin \
+            -x "*.git*" -x "*/.DS_Store"
+          entries=$(unzip -Z1 "$GITHUB_WORKSPACE/touchlock.koplugin.zip")
+          echo "$entries"
+          if grep -qv '^touchlock\.koplugin/' <<< "$entries"; then
+            echo "::error::every archive entry must live under touchlock.koplugin/"
+            exit 1
+          fi
+          for path in main.lua _meta.lua icons/lock.svg icons/lock-open.svg icons/LICENSE-lucide.txt LICENSE; do
+            if ! grep -qx "touchlock.koplugin/$path" <<< "$entries"; then
+              echo "::error::release archive is missing touchlock.koplugin/$path"
+              exit 1
+            fi
+          done
+
+      - name: Create release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: touchlock.koplugin.zip
+          generate_release_notes: true
