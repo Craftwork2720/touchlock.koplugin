@@ -53,3 +53,6 @@ Once you bind your own gesture, the default ↓↑ stops working. Untick **Touch
 AGPL-3.0, the same as KOReader. See [LICENSE](LICENSE).
 
 The lock icons are `lock` and `lock-open` from [Lucide](https://lucide.dev) (ISC license). See [touchlock.koplugin/icons/LICENSE-lucide.txt](touchlock.koplugin/icons/LICENSE-lucide.txt).
+
+#### My [User Patches](https://github.com/Craftwork2720/koreader-patches) for KOReader. ❤️
+
