@@ -4,9 +4,7 @@
   <a href="https://github.com/Craftwork2720/touchlock.koplugin/releases/latest/download/touchlock.koplugin.zip"><img src="https://img.shields.io/badge/Download-touchlock.koplugin.zip-B45309?style=for-the-badge&logo=github&logoColor=white&labelColor=1f2328" alt="Download touchlock.koplugin.zip"></a>
 </p>
 
-TouchLock is a plugin for KOReader that adds a **swipe-only mode**: it blocks all gestures except the page-turn swipe, so you can hold the reader comfortably without accidentally tapping the screen. By default, the mode is toggled with the down-up stroke (↓↑); you can assign your own gesture to replace it in **Taps and gestures**.
-
-**Contents:** [Installation](#installation) · [How it works](#how-it-works) · [Changing the gesture](#changing-the-gesture)
+A **swipe-only mode** for KOReader. When it is on, only two things work in the reader: swiping to turn pages and the gesture that turns it off.
 
 ## Installation
 
@@ -14,36 +12,34 @@ TouchLock is a plugin for KOReader that adds a **swipe-only mode**: it blocks al
 2. Copy the `touchlock.koplugin` folder into `koreader/plugins/`.
 3. Restart KOReader.
 
-## How it works
+## Usage
 
-When TouchLock is on, only these gestures work in the reader:
+The default toggle gesture is a down-up swipe (↓↑). Each toggle shows a short notification with a lock icon.
 
-| Gesture | What happens |
+While locked:
+
+| Gesture | Result |
 |---|---|
-| Toggle gesture (default ↓↑) | Locks / unlocks TouchLock |
 | Left/right swipe | Turns the page |
-| Everything else | Ignored — taps, long-press (text selection), pinch, vertical and diagonal swipes (menus, light, refresh…) |
+| Toggle gesture | Unlocks |
+| Taps, long-press, pinch | Ignored |
+| Vertical and diagonal swipes | Ignored (no menus, light or refresh) |
 
-The toggle gesture always works, even while locked. Menus, dialogs, dictionaries and other popups are never filtered — TouchLock only applies while the reader itself is on top. Every toggle shows a short toast with a lock icon.
+- Only the reader is locked. Menus, dialogs and dictionary popups work as usual.
+- The lock stays on after sleep and is off after a restart.
 
-TouchLock starts unlocked after every restart, and it stays as it was across wake from sleep.
+## Custom gesture
 
-## Changing the gesture
-
-You can use **any gesture you like** instead of the standard ↓↑. Bind it in KOReader's gestures menu:
-
-1. While a book is open, go to **Taps and gestures → Gestures in reader**.
-2. Pick a gesture, such as **Tap corner → Top left**, **Two-finger tap** or a **Multiswipe**.
+1. With a book open, go to **Taps and gestures → Gestures in reader**.
+2. Pick a gesture, e.g. a corner tap, two-finger tap or multiswipe.
 3. In the **Reader** section, tick **Touch lock: toggle**.
 
-Once you bind your own gesture, the default ↓↑ stops working. Untick **Touch lock: toggle** to bring it back.
+The new gesture replaces ↓↑. To restore the default, untick the option.
 
 ## Support
 
-<br>
-
 <p align="center">
-  If you find the plugin useful, you can buy me a coffee:
+  If you find the plugin useful, you can support it on Ko-fi:
   <br><br>
   <a href="https://ko-fi.com/Y8Y01JS8SV" target="_blank"><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a>
 </p>
@@ -52,7 +48,6 @@ Once you bind your own gesture, the default ↓↑ stops working. Untick **Touch
 
 AGPL-3.0, the same as KOReader. See [LICENSE](LICENSE).
 
-The lock icons are `lock` and `lock-open` from [Lucide](https://lucide.dev) (ISC license). See [touchlock.koplugin/icons/LICENSE-lucide.txt](touchlock.koplugin/icons/LICENSE-lucide.txt).
+The `lock` and `lock-open` icons are from [Lucide](https://lucide.dev) (ISC). See [LICENSE-lucide.txt](touchlock.koplugin/icons/LICENSE-lucide.txt).
 
 #### My [User Patches](https://github.com/Craftwork2720/koreader-patches) for KOReader. ❤️
-
